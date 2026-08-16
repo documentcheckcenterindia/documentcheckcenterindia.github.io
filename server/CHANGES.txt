@@ -1,0 +1,3 @@
+I updated index.html to point Admin navigation to the server-side admin page and to show a short notice in the Admin section.
+
+This change was included in the same commit adding the server starter files.
