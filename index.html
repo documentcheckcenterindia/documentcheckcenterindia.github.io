@@ -54,7 +54,7 @@ footer{margin-top:30px;background:#172033;color:#cdd4e2;padding:28px 6%;text-ali
       <input id="adminPass" type="password" placeholder="Admin password">
       <button onclick="adminLogin()">Login</button>
     </div>
-    <div style="font-size:12px;color:#69758b">Demo login: <b>admin</b> / <b>1234</b> — live website में इसे secure server-side authentication से बदलें।</div>
+    <div style="font-size:12px;color:#69758b">Demo credentials हटा दिए गए हैं। Production में इसे server-side authentication और सुरक्षित credential storage से बदलें।</div>
   </div>
   <div id="adminPanel" class="adminbox" style="display:none">
     <div class="adminrow">
@@ -69,7 +69,7 @@ footer{margin-top:30px;background:#172033;color:#cdd4e2;padding:28px 6%;text-ali
 
 <section id="about">
   <div class="title"><h2>Important Information</h2></div>
-  <div class="notice">Admin login अभी demo/local है। वास्तविक hosting पर password को HTML/JavaScript में नहीं रखना चाहिए; server-side authentication और database लगाना जरूरी है।<br><br>Document Check Center सरकारी विभाग की official website नहीं है। यह users को संबंधित official/authorized portal तक पहुँचने में सहायता करता है। OTP, PIN, password या Aadhaar/PAN की अनावश्यक जानकारी यहाँ जमा न करें।</div>
+  <div class="notice">Admin login अभी demo/local है। वास्तविक hosting पर password को HTML/JavaScript में नहीं रखना चाहिए; server-side authentication और database लगाना जरूरी है।<br><br>Document Check Center सरकारी विभाग की official website नहीं है। यह users को संबंधित official/authorized portal तक पहुँचने में सहायता करता है।OTP, PIN, password या Aadhaar/PAN की अनावश्यक जानकारी यहाँ जमा न करें।</div>
 </section>
 </main>
 
@@ -117,7 +117,7 @@ function loadSaved(){
 }
 function addService(){
   const n=document.getElementById("newName").value.trim(), u=document.getElementById("newUrl").value.trim();
-  if(!n || !/^https:\/\//i.test(u)){alert("Service name और valid https:// URL डालें.");return;}
+  if(!n || !/^https:\/\//i.test(u)){alert("Service name और valid https:// URL डालें।");return;}
   services.push(["📄",n,"Official service portal",u]); save(); render(); adminRender();
   document.getElementById("newName").value=""; document.getElementById("newUrl").value="";
 }
