@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document Check Center | Document & Application Status</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:linear-gradient(135deg,#103b88,#1769d2);color:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:24px;font-weight:800}.tag{font-size:13px;opacity:.9}nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:55px 6%;text-align:center;background:#fff}.hero h1{font-size:38px;margin:5px 0 12px}.hero p{color:#657089}
+.search{max-width:650px;margin:25px auto 0;display:flex;background:#fff;border:1px solid #d9deea;border-radius:12px;overflow:hidden;box-shadow:0 8px 25px #17203312}
+.search input{flex:1;padding:16px;border:0;outline:0;font-size:15px}.search button{border:0;background:#1769d2;color:#fff;padding:0 24px;font-weight:700}
+section{padding:35px 6%}.title{text-align:center;margin-bottom:25px}.title h2{margin:0 0 7px}.title p{margin:0;color:#68738a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px;max-width:1120px;margin:auto}
+.card{background:#fff;border:1px solid #e3e7ef;border-radius:15px;padding:20px;box-shadow:0 4px 15px #17203308;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #17203312}
+.icon{font-size:30px}.card h3{font-size:17px;margin:12px 0 7px}.card p{font-size:13px;color:#69758b;min-height:35px}.card a{display:block;text-align:center;text-decoration:none;padding:10px;border-radius:8px;background:#1769d2;color:#fff;font-weight:700;font-size:14px}
+.notice{max-width:1120px;margin:auto;background:#fff8e6;border:1px solid #f0d58a;padding:15px;border-radius:10px;font-size:13px;color:#6b561d}
+footer{margin-top:30px;background:#172033;color:#cdd4e2;padding:28px 6%;text-align:center;font-size:13px}
+.adminbox{max-width:1120px;margin:auto;background:#fff;border:1px solid #e3e7ef;border-radius:15px;padding:20px;box-shadow:0 4px 15px #17203308}
+.adminrow{display:grid;grid-template-columns:1fr 1.5fr auto;gap:10px;margin-bottom:16px}.adminrow input{padding:12px;border:1px solid #d9deea;border-radius:8px}.adminrow button{border:0;border-radius:8px;background:#1769d2;color:#fff;padding:0 18px;font-weight:700}
+.adminitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #edf0f5;font-size:14px}.adminitem button{border:0;border-radius:7px;padding:7px 10px;background:#feecec;color:#b42318}
+.float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:9px;z-index:10}.float a{padding:11px 15px;border-radius:25px;text-decoration:none;color:#fff;font-weight:700;box-shadow:0 5px 16px #0002}.wa{background:#16a34a}.contact{background:#1769d2}
+.counter{font-size:13px;margin-top:8px;color:#aeb8c9}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 12px 0 0}.hero h1{font-size:29px}.search button{padding:0 15px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="logo">📄 Document Check Center</div><div class="tag">Document & Application Status Services</div></div>
+  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#admin">Admin</a><a href="#about">About</a></nav>
+</header>
+
+<main id="home">
+<section class="hero">
+  <h1>Document Status Check</h1>
+  <p>अपने आवेदन या दस्तावेज़ का status आसानी से check करें</p>
+  <div class="search">
+    <input id="search" oninput="searchService()" placeholder="Aadhaar, PAN, Passport, Voter...">
+    <button onclick="document.getElementById('search').value='';render()">Reset</button>
+  </div>
+</section>
+
+<section id="services">
+  <div class="title"><h2>Popular Status Services</h2><p>“Check Status” दबाने पर संबंधित official portal खुलेगा</p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="admin">
+  <div class="title"><h2>Admin Panel</h2><p>Services को manage करने के लिए administrator login करें</p></div>
+  <div id="adminLogin" class="adminbox">
+    <div class="adminrow">
+      <input id="adminUser" placeholder="Admin username">
+      <input id="adminPass" type="password" placeholder="Admin password">
+      <button onclick="adminLogin()">Login</button>
+    </div>
+    <div style="font-size:12px;color:#69758b">Demo login: <b>admin</b> / <b>1234</b> — live website में इसे secure server-side authentication से बदलें।</div>
+  </div>
+  <div id="adminPanel" class="adminbox" style="display:none">
+    <div class="adminrow">
+      <input id="newName" placeholder="Service name">
+      <input id="newUrl" placeholder="Official URL (https://...)">
+      <button onclick="addService()">Add Service</button>
+    </div>
+    <div id="adminList"></div>
+    <button onclick="adminLogout()" style="margin-top:15px;border:0;border-radius:8px;background:#feecec;color:#b42318;padding:10px 15px;font-weight:700">Logout</button>
+  </div>
+</section>
+
+<section id="about">
+  <div class="title"><h2>Important Information</h2></div>
+  <div class="notice">Admin login अभी demo/local है। वास्तविक hosting पर password को HTML/JavaScript में नहीं रखना चाहिए; server-side authentication और database लगाना जरूरी है।<br><br>Document Check Center सरकारी विभाग की official website नहीं है। यह users को संबंधित official/authorized portal तक पहुँचने में सहायता करता है। OTP, PIN, password या Aadhaar/PAN की अनावश्यक जानकारी यहाँ जमा न करें।</div>
+</section>
+</main>
+
+<div class="float">
+<a class="wa" href="https://wa.me/918239346352?text=Document%20Check%20Center%20par%20help%20chahiye" target="_blank">💬 WhatsApp</a>
+<a class="contact" href="mailto:contact@documentcheckcenter.in">✉ Contact</a>
+</div>
+<footer>© 2026 Document Check Center • Independent service-information website
+<div class="counter">Visitors: <span id="visitors">0</span></div></footer>
+
+<script>
+const services=[
+["🪪","Aadhaar Status","UIDAI enrolment/update status","https://myaadhaar.uidai.gov.in/CheckAadhaarStatus"],
+["💳","PAN Application Status","Track your PAN/TAN application status","https://tin.tin.proteantech.in/pantan/StatusTrack.html"],
+["🛂","Passport Status","Passport application status","https://www.passportindia.gov.in/"],
+["🗳️","Voter ID Status","Voter application tracking","https://voters.eci.gov.in/home/track"],
+["🚗","Driving Licence","DL services / application status","https://parivahan.gov.in/"],
+["🚘","Vehicle / RC","Vehicle registration services","https://parivahan.gov.in/"],
+["🌾","PM-Kisan","PM-Kisan beneficiary/status services","https://pmkisan.gov.in/"],
+["👶","Palanhar Application Status","Check Palanhar Yojana application & beneficiary status","https://jansoochna.rajasthan.gov.in/Services?q=l7aag+q8+mwvE6kbYJFa4rEPABLKBkE/uCouC4I0E6tn9ZlkjtKuWVKpMSemWT4joB6SD8FyWlIhPWjEJE7qcgsiImtVpJ8h"],
+["👷","e-Shram","e-Shram services","https://eshram.gov.in/"],
+["🏦","EPFO / PF Claim","EPFO member/claim services","https://www.epfindia.gov.in/"],
+["👴","Pension Status","Pension-related official services","https://ssp.rajasthan.gov.in/"],
+["📜","Birth Certificate","Civil registration services","https://pehchan.rajasthan.gov.in/"],
+["📜","Death Certificate","Civil registration services","https://pehchan.rajasthan.gov.in/"],
+["🏠","Jan Aadhaar","Rajasthan Jan Aadhaar services","https://janaadhaar.rajasthan.gov.in/"],
+["🎓","Scholarship","Rajasthan scholarship services","https://sje.rajasthan.gov.in/"],
+["🏛️","Rajasthan SSO","Rajasthan government services","https://sso.rajasthan.gov.in/"]
+];
+
+function render(list=services){
+ const g=document.getElementById("grid");
+ g.innerHTML=list.map(s=>`<div class="card"><div class="icon">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><a href="${s[3]}" target="_blank" rel="noopener noreferrer">Check Status ↗</a></div>`).join("");
+}
+function searchService(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ render(services.filter(s=>(s[1]+" "+s[2]).toLowerCase().includes(q)));
+}
+function save(){localStorage.setItem("dcc_services",JSON.stringify(services));}
+function loadSaved(){
+  try{
+    const saved=JSON.parse(localStorage.getItem("dcc_services"));
+    if(Array.isArray(saved) && saved.length){services.length=0; saved.forEach(x=>services.push(x));}
+  }catch(e){}
+}
+function addService(){
+  const n=document.getElementById("newName").value.trim(), u=document.getElementById("newUrl").value.trim();
+  if(!n || !/^https:\/\//i.test(u)){alert("Service name और valid https:// URL डालें.");return;}
+  services.push(["📄",n,"Official service portal",u]); save(); render(); adminRender();
+  document.getElementById("newName").value=""; document.getElementById("newUrl").value="";
+}
+function removeService(i){
+  if(confirm("इस service को हटाएँ?")){services.splice(i,1);save();render();adminRender();}
+}
+function adminLogin(){
+  const u=document.getElementById("adminUser").value.trim();
+  const pw=document.getElementById("adminPass").value;
+  if(u==="admin" && pw==="1234"){
+    sessionStorage.setItem("dcc_admin","1");
+    showAdmin();
+  }else alert("गलत username या password");
+}
+function adminLogout(){
+  sessionStorage.removeItem("dcc_admin");
+  showAdmin();
+}
+function showAdmin(){
+  const ok=sessionStorage.getItem("dcc_admin")==="1";
+  document.getElementById("adminLogin").style.display=ok?"none":"block";
+  document.getElementById("adminPanel").style.display=ok?"block":"none";
+}
+function adminRender(){
+  document.getElementById("adminList").innerHTML=services.map((s,i)=>
+  `<div class="adminitem"><span>${s[0]} ${s[1]}</span><button onclick="removeService(${i})">Remove</button></div>`).join("");
+}
+loadSaved();
+let v=Number(localStorage.getItem("dcc_visitors")||0)+1;
+localStorage.setItem("dcc_visitors",v);
+document.getElementById("visitors").textContent=v;
+adminRender();
+showAdmin();
+render();
+</script>
+</body>
+</html>
