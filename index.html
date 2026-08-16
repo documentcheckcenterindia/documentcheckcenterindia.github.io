@@ -125,12 +125,8 @@ function removeService(i){
   if(confirm("इस service को हटाएँ?")){services.splice(i,1);save();render();adminRender();}
 }
 function adminLogin(){
-  const u=document.getElementById("adminUser").value.trim();
-  const pw=document.getElementById("adminPass").value;
-  if(u==="admin" && pw==="1234"){
-    sessionStorage.setItem("dcc_admin","1");
-    showAdmin();
-  }else alert("गलत username या password");
+  // Client-side admin login disabled for security.
+  alert("Admin login disabled in client. Please use server-side authentication. Configure an admin endpoint on the server and remove client-side credential checks.");
 }
 function adminLogout(){
   sessionStorage.removeItem("dcc_admin");
